@@ -1,0 +1,1 @@
+be extremely concise. sacrifice grammar for the sake of concision.

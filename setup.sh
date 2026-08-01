@@ -16,6 +16,9 @@ filesToSymlink=(
   ["tmux.conf"]="/home/$USER/.config/tmux/tmux.conf"
   [".tigrc"]="/home/$USER/.tigrc"
   ["zellij_config.kdl"]="/home/$USER/.config/zellij/config.kdl"
+  [".claude/settings.json"]="/home/$USER/.claude/settings.json"
+  [".claude/scripts"]="/home/$USER/.claude/scripts"
+  [".claude/CLAUDE.md"]="/home/$USER/.claude/CLAUDE.md"
 )
 
 echo "[INFO] Symlinking dotfiles ..."
