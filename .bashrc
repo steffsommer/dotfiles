@@ -114,6 +114,8 @@ export NVM_DIR="$HOME/.nvm"
 
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 
+alias al='actionlint -shellcheck="" -config-file=$HOME/.config/actionlint-custom/config.yaml'
+
 ##############################################
 ############## CUSTOM FUNCTIONS ##############
 ##############################################
@@ -133,9 +135,20 @@ function gpu {
 	branch_name=$(git rev-parse --abbrev-ref HEAD)
 	if [ $? -ne 0 ]; then
 		echo 'Failed to retrieve branch name. Potentially the command was executed outside a git repository'
-		exit -1
+		exit 1
 	fi
 	git push --set-upstream origin "$branch_name"
+}
+
+# kube context
+kctx() {
+  local ctx
+  ctx=$(kubectl config get-contexts -o name | fzf --prompt="Select k8s context: " --height=40% --reverse)
+  if [ -n "$ctx" ]; then
+    kubectl config use-context "$ctx"
+  else
+    echo "No context selected."
+  fi
 }
 
 ##############################################
@@ -157,3 +170,6 @@ export PATH="$PATH:/home/$USER/projects/scripts"
 function urldecode() { : "${*//+/ }"; echo -e "${_//%/\\x}"; }
 
 export PATH=$PATH:/home/$USER/go/bin
+
+# fix terraform kubernetes provider not reading kube config from default location
+export KUBE_CONFIG_PATH=$HOME/.kube/config

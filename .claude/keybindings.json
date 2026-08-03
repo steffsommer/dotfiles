@@ -14,7 +14,9 @@
       "context": "Scroll",
       "bindings": {
         "ctrl+f": "scroll:fullPageDown",
-        "ctrl+b": "scroll:fullPageUp"
+        "ctrl+b": "scroll:fullPageUp",
+        "ctrl+e": "scroll:lineDown",
+        "ctrl+y": "scroll:lineUp"
       }
     }
   ]
