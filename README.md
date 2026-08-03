@@ -26,11 +26,10 @@ are reflected in the original files in the git repository. By pushing the change
 can be made available to other machines by executing a simple `git pull`.  
 The setup requires no external dependencies.
 
-### Linux/Mac
+### Linux/WSL/Mac
 
 Run `setup.sh` as a regular user.
 
 ### Windows
 
-Open Git Bash as administrator, run `setup_win_git_bash.sh` and enter your user name in the prompt. Windows
-requires admin privileges to create symlinks.
+Neither windows, nor git bash are supported.
