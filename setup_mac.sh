@@ -18,7 +18,10 @@ filesToSymlink=(
   ghostty                    "$HOME/.config/ghostty"
   .ideavimrc                 "$HOME/.ideavimrc"
   aerospace                  "$HOME/.config/aerospace"
+  .claude/settings.json      "$HOME/.claude/settings.json"
   .claude/keybindings.json   "$HOME/.claude/keybindings.json"
+  .claude/scripts            "$HOME/.claude/scripts"
+  .claude/CLAUDE.md          "$HOME/.claude/CLAUDE.md"
 )
 
 echo "[INFO] Symlinking dotfiles ..."
