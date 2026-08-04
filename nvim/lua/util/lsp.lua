@@ -217,10 +217,10 @@ function M.setup_default_keybindings(ev)
   -- See `:help vim.lsp.*` for documentation on any of the below functions
   local opts = { buffer = ev.buf }
   vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
-  -- definition always opens quickfix list, there are always 2 result from the LSP
-  -- likely a bug in NeoVim or some plugin. Adding this listhandler for now to avoid
-  -- opening a list altogether
-  vim.keymap.set("n", "gd", vim.lsp.buf.definition)
+  -- two servers on the same buffer (e.g. angularls + ts_ls on .ts) return the same
+  -- definition twice, so vim.lsp.buf.definition opens a quickfix list. <C-]> goes
+  -- through tagfunc (LSP-backed), which jumps to the first match; :tnext for the rest.
+  vim.keymap.set("n", "gd", "<C-]>", opts)
   vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
   vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
   vim.keymap.set("n", "<C-k>", vim.lsp.buf.signature_help, opts)
