@@ -6,6 +6,7 @@
   "enabledPlugins": {
     "mattpocock-skills@claude-plugins-official": true
   },
+  "effortLevel": "high",
   "theme": "dark",
-  "effortLevel": "high"
+  "model": "opus"
 }
