@@ -1,4 +1,5 @@
 {
+  "model": "opus",
   "statusLine": {
     "type": "command",
     "command": "~/.claude/scripts/statusline.sh"
@@ -7,6 +8,5 @@
     "mattpocock-skills@claude-plugins-official": true
   },
   "effortLevel": "high",
-  "theme": "dark",
-  "model": "opus"
+  "theme": "dark"
 }
