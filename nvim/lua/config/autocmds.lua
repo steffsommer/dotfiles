@@ -36,3 +36,12 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.api.nvim_buf_set_keymap(0, "n", "q", "<cmd>close!<CR>", { noremap = true, silent = true })
   end,
 })
+
+-- fix gq not working in markdown files
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(ev)
+    if vim.bo[ev.buf].filetype == "markdown" then
+      vim.bo[ev.buf].formatexpr = ""
+    end
+  end,
+})
