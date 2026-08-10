@@ -14,6 +14,7 @@ filesToSymlink=(
   [".claude/keybindings.json"]="$HOME/.claude/keybindings.json"
   [".claude/scripts"]="$HOME/.claude/scripts"
   [".claude/CLAUDE.md"]="$HOME/.claude/CLAUDE.md"
+  [".claude/skills"]="$HOME/.claude/skills"
 )
 
 ################################################################################
