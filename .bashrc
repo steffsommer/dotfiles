@@ -79,6 +79,7 @@ alias gaa='git add "*"'
 alias gfa='git fetch --all'
 alias gp='git pull'
 alias pushnoci='git push -o integrations.skip_ci'
+alias sbr='git branch --all | fzf | xargs git switch' # switch branch
 
 # postgres stuff
 alias pgl='python -m pgcli -U postgres -d' # followed by db_name
@@ -86,6 +87,10 @@ alias listdbs='python -m pgcli -U postgres -l'
 
 # Remove the oh my bash update lock if it hangs again
 alias fixomb='sudo touch /home/$USER/.oh-my-bash/log/update.lock && sudo rm -rf /home/$USER/.oh-my-bash/log/update.lock'
+
+# program aliases
+alias tf='terraform'
+alias kc='kubectl'
 
 ##############################################
 ########## PROGRESSIVE ENHANCEMENT ###########
@@ -105,6 +110,7 @@ fi
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
+
 # fzf
 # linux
 [ -f /usr/share/fzf/key-bindings.bash ] && source /usr/share/fzf/key-bindings.bash
@@ -151,6 +157,15 @@ kctx() {
   fi
 }
 
+# helper to quickly jump to certain git repos
+pj() {
+  local dir
+  dir=$(find ~/projects -mindepth 1 -maxdepth 2 -type d \
+          -exec test -d '{}/.git' ';' -print -prune 2>/dev/null \
+        | fzf) || return
+  [ -n "$dir" ] && cd "$dir" && clear
+}
+
 ##############################################
 #################### MISC ####################
 ##############################################
@@ -166,10 +181,16 @@ export LESS_TERMCAP_ue=$'\e[0m'        # reset underline
 export GROFF_NO_SGR=1
 
 export PATH="$PATH:/home/$USER/projects/scripts"
+export PATH=$PATH:/home/$USER/go/bin
 
 function urldecode() { : "${*//+/ }"; echo -e "${_//%/\\x}"; }
 
-export PATH=$PATH:/home/$USER/go/bin
+function print_kube_secret() {
+  namespace="$1"
+  secret_name="$2"
+  kubectl -n "$namespace" get secret "$secret_name" -o go-template='{{range $k,$v := .data}}{{$k}}: {{$v | base64decode}}{{"\n"}}{{end}}'
+}
 
-# fix terraform kubernetes provider not reading kube config from default location
-export KUBE_CONFIG_PATH=$HOME/.kube/config
+function random_pw() {
+  LC_ALL=C tr -dc 'A-Za-z0-9!@#%^&*()_+-=' </dev/urandom | head -c 32; echo
+}

@@ -1,1 +1,3 @@
-be extremely concise. sacrifice grammar for the sake of concision.
+- be extremely concise. sacrifice grammar for the sake of concision.
+- When giving shell commands, always explain each flag of the command
+- dont put dots (.) at the end of items in bullet point lists
