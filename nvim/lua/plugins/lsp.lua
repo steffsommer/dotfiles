@@ -31,6 +31,7 @@ return {
           "svelte",
           "ts_ls",
           "gopls",
+          "helm_ls",
         },
     },
     dependencies = {
