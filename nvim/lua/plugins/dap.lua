@@ -14,6 +14,8 @@ return {
       vim.fn.sign_define("DapLogPoint", { text = "📝", texthl = "", linehl = "", numhl = "" })
       vim.fn.sign_define("DapStopped", { text = "➡️", texthl = "", linehl = "", numhl = "" })
       vim.fn.sign_define("DapBreakpointRejected", { text = "❌", texthl = "", linehl = "", numhl = "" })
+      -- load per-project .vscode/launch.json debug configs
+      -- require("dap.ext.vscode").load_launchjs(nil, { go = { "go" } })
     end,
     keys = {
       {
@@ -100,24 +102,26 @@ return {
       dapui.setup({
         layouts = {
           {
+            -- element sizes are proportions of the column and must sum to 1.0,
+            -- otherwise dap-ui miscalculates and the column balloons wide
             elements = {
               {
                 id = "scopes",
-                size = 0.25,
+                size = 0.5,
               },
               {
                 id = "stacks",
-                size = 0.25,
+                size = 0.5,
               },
             },
             position = "left",
-            size = 80,
+            size = 40,
           },
           {
             elements = {
               {
                 id = "repl",
-                size = 0.25,
+                size = 1.0,
               },
             },
             position = "bottom",
