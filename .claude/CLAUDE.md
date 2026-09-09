@@ -6,3 +6,5 @@
 - Don't use em dashes
 - When writing GitHub actions, every time you add a new action do a web search
   to verify you are using the latest version of an action. Never guess.
+- When writing bash, don't be cheeky - prefer putting only one command per line
+  except for the form [ condition ] && doThing()
