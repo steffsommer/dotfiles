@@ -1,0 +1,22 @@
+plugins:
+  # start a throwaway busybox pod with the selected PVC mounted at /backup
+  # the pod is removed again when the shell exits
+  pvc-inspect:
+    shortCut: Shift-M
+    description: Mount PVC in busybox
+    scopes:
+      - pvc
+    command: kubectl
+    background: false
+    args:
+      - run
+      - pvc-inspect
+      - --context
+      - $CONTEXT
+      - -n
+      - $NAMESPACE
+      - --rm
+      - -it
+      - --image=busybox
+      - --overrides
+      - '{"spec":{"volumes":[{"name":"b","persistentVolumeClaim":{"claimName":"$NAME"}}],"containers":[{"name":"pvc-inspect","image":"busybox","command":["sh"],"stdin":true,"tty":true,"volumeMounts":[{"name":"b","mountPath":"/backup"}]}]}}'

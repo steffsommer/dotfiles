@@ -1,0 +1,37 @@
+// Default layout with a zjstatus status bar
+// zjstatus: https://github.com/dj95/zjstatus
+// The wasm plugin lives in ~/.config/zellij/plugins/zjstatus.wasm
+// (downloaded by setup.sh). This file is symlinked to
+// ~/.config/zellij/layouts/default.kdl so zellij loads it automatically.
+layout {
+    default_tab_template {
+        // status bar at the top (above the panes)
+        pane size=1 borderless=true {
+            plugin location="file:~/.config/zellij/plugins/zjstatus.wasm" {
+                format_left  "{mode} #[fg=#7ce38b,bold]{session} {tabs}"
+                format_right "{command_kube}"
+                format_space ""
+
+                hide_frame_for_single_pane "true"
+
+                mode_normal          "#[bg=#7ce38b,fg=#0d1117,bold] NORMAL #[bg=default] "
+                mode_locked          "#[bg=#faa356,fg=#0d1117,bold] LOCKED #[bg=default] "
+                mode_default_to_mode "normal"
+
+                tab_zero_based_index "false"
+                tab_normal "#[fg=#8b949e,bg=#21262d] {index} "
+                tab_active "#[fg=#0d1117,bg=#7ce38b,bold] {index} "
+
+                // Kubernetes context label on the right side of the bar.
+                // Nerd Font kubernetes glyph (nf-md-kubernetes) + short alias.
+                // The alias logic lives in ~/.config/zellij/kube-context.sh so
+                // cluster names stay out of this committed config.
+                command_kube_command    "bash -c \"$HOME/.config/zellij/kube-context.sh\""
+                command_kube_format     "#[fg=#a2d2fb,bg=#21262d,bold] 󱃾 {stdout} "
+                command_kube_interval   "10"
+                command_kube_rendermode "dynamic"
+            }
+        }
+        children
+    }
+}
