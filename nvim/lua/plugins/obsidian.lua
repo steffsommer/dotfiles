@@ -1,9 +1,8 @@
 return {
-  "epwalsh/obsidian.nvim",
+  "obsidian-nvim/obsidian.nvim",
   version = "*", -- recommended, use latest release instead of latest commit
   dependencies = {
     "nvim-lua/plenary.nvim",
-    "hrsh7th/nvim-cmp",
     "nvim-telescope/telescope.nvim",
   },
   -- event = {
@@ -17,8 +16,8 @@ return {
         path = "~/vaults/steffs_vault",
       },
     },
+    legacy_commands = false,
     completion = {
-      nvim_cmp = true,
       min_chars = 2,
     },
   },

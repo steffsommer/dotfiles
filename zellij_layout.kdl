@@ -34,4 +34,14 @@ layout {
         }
         children
     }
+
+    // max_panes includes the zjstatus bar
+    swap_tiled_layout name="vertical" {
+        tab max_panes=5 {
+            pane split_direction="vertical" {
+                pane
+                pane { children; }
+            }
+        }
+    }
 }

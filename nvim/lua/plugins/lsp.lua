@@ -2,12 +2,6 @@ return {
   {
     "williamboman/mason.nvim",
     lazy = false,
-    opts = {
-      ensure_installed = { -- this does not work
-        "java-debug-adapter",
-        "java-test",
-      },
-    },
     config = function()
       require("mason").setup({
         ui = {
