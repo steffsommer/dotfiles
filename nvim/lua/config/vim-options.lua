@@ -25,7 +25,7 @@ vim.o.wildignore = "node_modules/*"
 vim.opt.wrap = false
 vim.o.clipboard = "unnamedplus"
 vim.opt.swapfile = false
-vim.o.shellcmdflag = "-ic"
+vim.o.shellcmdflag = "-c"
 
 vim.o.foldmethod = "indent"
 vim.o.foldnestmax = 1

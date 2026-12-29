@@ -33,11 +33,14 @@ layout {
             }
         }
         children
+        pane size=1 borderless=true {
+            plugin location="status-bar"
+        }
     }
 
-    // max_panes includes the zjstatus bar
+    // max_panes includes the zjstatus and status bars
     swap_tiled_layout name="vertical" {
-        tab max_panes=5 {
+        tab max_panes=6 {
             pane split_direction="vertical" {
                 pane
                 pane { children; }

@@ -8,6 +8,10 @@ keybinds clear-defaults=true {
         bind "Alt v" { GoToTab 8; }
         bind "Alt x" { GoToTab 6; }
         bind "Alt y" { GoToTab 5; }
+        bind "Alt i" { HalfPageScrollDown; HalfPageScrollDown; }
+        bind "Alt o" { ScrollToBottom; }
+        bind "Alt g" { ScrollToBottom; ScrollToPreviousPrompt; }
+        bind "Alt u" { HalfPageScrollUp; HalfPageScrollUp; }
     }
     locked {
         bind "Alt w" { SwitchToMode "normal"; }
@@ -164,6 +168,10 @@ keybinds clear-defaults=true {
         bind "esc" { SwitchToMode "normal"; }
     }
     shared_among "scroll" "search" {
+        bind "Alt i" { HalfPageScrollDown; HalfPageScrollDown; }
+        bind "Alt o" { ScrollToBottom; }
+        bind "Alt g" { ScrollToBottom; ScrollToPreviousPrompt; }
+        bind "Alt u" { HalfPageScrollUp; HalfPageScrollUp; }
         bind "PageDown" { PageScrollDown; }
         bind "PageUp" { PageScrollUp; }
         bind "left" { PageScrollUp; }
@@ -538,7 +546,7 @@ theme "steffs_github_dark"
 // Valid values: positive integers
 // Default value: 10000
 // 
-// scroll_buffer_size 10000
+scroll_buffer_size 30000
  
 // Provide a command to execute when copying text. The text will be piped to
 // the stdin of the program to perform the copy. This can be used with
@@ -648,3 +656,8 @@ show_startup_tips false
 // Default: true
 // 
 // show_release_notes false
+
+// Whether scrolling a pane implicitly enters and exits Scroll mode
+// Default: true
+//
+scroll_mode_sync false

@@ -195,3 +195,8 @@ function print_kube_secret() {
 function random_pw() {
   LC_ALL=C tr -dc 'A-Za-z0-9!@#%&*_+=-' </dev/urandom | head -c 32; echo
 }
+
+# OSC 133 marks let zellij find prompts in the scrollback
+__osc133_prompt_start() { printf '\e]133;A\a'; }
+PROMPT_COMMAND+=(__osc133_prompt_start)
+PS0='\e]133;C\a'
