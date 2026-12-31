@@ -17,25 +17,7 @@ that automatically install the configurations with a a single command on Windows
 | `Windows Terminal` | Microsoft's terminal application                                                                                |
 | `vscode-neovim`    | VS Code extension that integrates Neovim's editing capabilities into Visual Studio Code                         |
 | `IdeaVim`          | Plugin for JetBrains IDEs that emulates Vim keybindings and functionality within their development environments |
-
-## Claude Code skills
-
-`.claude/skills/` holds a small set of skills that chain into one engineering
-flow: **plan → spec (optional) → build → review**, with the domain glossary and ADRs kept
-up to date along the way.
-
-Run `/setup-flow` once per repo. It writes the conventions into that repo's
-`CLAUDE.md` and creates `.scratch/`, where all specs live as markdown — one
-directory per feature, one numbered file per work item. Domain docs live at
-`CONTEXT.md` (glossary) and `docs/adr/` (decisions).
-
-| Skill              | What it does                                                                                         |
-| ------------------ | ---------------------------------------------------------------------------------------------------- |
-| `/setup-flow`      | One-time per repo: writes the `CLAUDE.md` conventions block and creates `.scratch/`                  |
-| `/plan-work`       | Interviews you round by round until the design is settled, invoking `/domain-modeling` as it goes    |
-| `/to-spec`         | Turns the conversation into a feature spec plus numbered work item specs in `.scratch/`              |
-| `/domain-modeling` | Challenges fuzzy terminology; writes `CONTEXT.md` entries and ADRs as they crystallise               |
-| `/review-branch`   | Adversarial review of the branch diff in fresh sub-agents, reported as a summary table plus findings |
+| `Claude Code`      | Semi-automatic bug producer                                                                                    |
 
 ## Setup
 
